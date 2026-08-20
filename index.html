@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aula 1 · Fundação — IB com IA | BM Partners × TESS Capital</title>
+<style>
+:root{
+  --bg:#06070b;
+  --bg-2:#0a0d15;
+  --panel:rgba(255,255,255,.035);
+  --panel-2:rgba(255,255,255,.06);
+  --line:rgba(255,255,255,.09);
+  --line-2:rgba(255,255,255,.15);
+  --txt:#e8ecf6;
+  --txt-2:#a2acc4;
+  --txt-3:#6b7590;
+  --accent:#6c8cff;
+  --accent-2:#a06cff;
+  --gold:#e8b552;
+  --teal:#3ddad7;
+  --red:#ff6b7a;
+  --green:#4ade8a;
+  --grad:linear-gradient(135deg,#6c8cff 0%,#a06cff 100%);
+  --grad-soft:linear-gradient(135deg,rgba(108,140,255,.16),rgba(160,108,255,.16));
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{
+  background:var(--bg);color:var(--txt);font-family:var(--sans);
+  font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 600px at 15% -5%,rgba(108,140,255,.16),transparent 60%),
+    radial-gradient(800px 600px at 90% 8%,rgba(160,108,255,.13),transparent 60%),
+    radial-gradient(700px 700px at 50% 105%,rgba(61,218,215,.06),transparent 60%),
+    var(--bg);
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,#000 20%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 100% 60% at 50% 0%,#000 20%,transparent 75%);
+}
+::selection{background:rgba(108,140,255,.35)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.1);border-radius:20px;border:3px solid var(--bg)}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2)}
+
+/* ============ TOPBAR ============ */
+.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(6,7,11,.72);backdrop-filter:blur(20px) saturate(160%);
+  -webkit-backdrop-filter:blur(20px) saturate(160%);
+  border-bottom:1px solid var(--line);
+}
+.topbar-in{max-width:1400px;margin:0 auto;padding:0 28px;height:62px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:650;letter-spacing:-.01em;white-space:nowrap}
+.brand-mark{
+  width:30px;height:30px;border-radius:9px;background:var(--grad);
+  display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff;
+  box-shadow:0 4px 16px rgba(108,140,255,.4);
+}
+.brand small{display:block;font-size:10.5px;color:var(--txt-3);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.brand b{font-size:14.5px}
+.topbar-spacer{flex:1}
+.lesson-chips{display:flex;gap:6px}
+.lchip{
+  font-size:12px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);
+  color:var(--txt-3);text-decoration:none;transition:.18s;font-weight:550;
+}
+.lchip:hover{color:var(--txt);border-color:var(--line-2);background:var(--panel)}
+.lchip.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 3px 14px rgba(108,140,255,.35)}
+.progress-rail{position:absolute;bottom:-1px;left:0;height:2px;width:100%;background:transparent}
+.progress-bar{height:100%;width:0;background:var(--grad);transition:width .15s linear;box-shadow:0 0 12px rgba(160,108,255,.8)}
+
+/* ============ LAYOUT ============ */
+.shell{max-width:1400px;margin:0 auto;padding:62px 28px 120px;display:grid;grid-template-columns:236px 1fr;gap:48px;align-items:start}
+.rail{position:sticky;top:92px;padding-top:44px}
+.rail-title{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--txt-3);margin-bottom:14px;font-weight:650}
+.rail a{
+  display:block;padding:8px 12px;border-radius:9px;color:var(--txt-3);
+  text-decoration:none;font-size:13.2px;line-height:1.4;transition:.16s;
+  border-left:2px solid transparent;margin-bottom:2px;
+}
+.rail a:hover{color:var(--txt-2);background:var(--panel)}
+.rail a.on{color:var(--txt);background:var(--panel);border-left-color:var(--accent);font-weight:600}
+.rail a span{color:var(--txt-3);font-family:var(--mono);font-size:11px;margin-right:8px}
+.main{min-width:0;padding-top:44px}
+
+/* ============ HERO ============ */
+.hero{margin-bottom:64px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:11.5px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--accent);font-weight:650;margin-bottom:22px;
+  padding:6px 13px;border:1px solid rgba(108,140,255,.3);border-radius:100px;
+  background:rgba(108,140,255,.07);
+}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+h1{
+  font-size:clamp(34px,5.2vw,60px);line-height:1.04;letter-spacing:-.035em;font-weight:730;
+  margin-bottom:20px;
+}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lede{font-size:18.5px;color:var(--txt-2);max-width:720px;line-height:1.6}
+.lede strong{color:var(--txt);font-weight:600}
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.meta{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--txt-2);
+  padding:8px 14px;border:1px solid var(--line);border-radius:100px;background:var(--panel);
+}
+.meta b{color:var(--txt);font-weight:600}
+
+/* ============ TRACK SWITCH ============ */
+.track-bar{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  margin:38px 0 0;padding:16px 20px;border:1px solid var(--line);border-radius:var(--r);
+  background:var(--grad-soft);
+}
+.track-bar p{font-size:13px;color:var(--txt-2);flex:1;min-width:220px}
+.track-btns{display:flex;gap:6px;background:rgba(0,0,0,.3);padding:4px;border-radius:11px;border:1px solid var(--line)}
+.tbtn{
+  border:0;background:transparent;color:var(--txt-3);font-family:inherit;font-size:12.8px;
+  font-weight:600;padding:8px 15px;border-radius:8px;cursor:pointer;transition:.16s;white-space:nowrap;
+}
+.tbtn:hover{color:var(--txt-2)}
+.tbtn.on{background:var(--panel-2);color:var(--txt);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+.tbtn.on[data-track="analista"]{background:rgba(61,218,215,.18);color:var(--teal)}
+.tbtn.on[data-track="socio"]{background:rgba(232,181,82,.18);color:var(--gold)}
+
+/* ============ SECTIONS ============ */
+section{margin-bottom:80px;scroll-margin-top:100px}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-num{
+  font-family:var(--mono);font-size:12px;color:var(--accent);border:1px solid rgba(108,140,255,.3);
+  padding:5px 9px;border-radius:7px;background:rgba(108,140,255,.07);flex-shrink:0;margin-top:5px;font-weight:600;
+}
+h2{font-size:clamp(24px,3.4vw,33px);letter-spacing:-.025em;font-weight:690;line-height:1.16}
+.sec-sub{font-size:14.5px;color:var(--txt-3);margin-top:6px;font-weight:400;line-height:1.5}
+h3{font-size:19px;font-weight:650;letter-spacing:-.015em;margin:34px 0 12px}
+h4{font-size:15px;font-weight:650;margin:22px 0 8px;color:var(--txt)}
+p{color:var(--txt-2);margin-bottom:14px;max-width:78ch}
+p strong,li strong{color:var(--txt);font-weight:620}
+a.inline{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(108,140,255,.35)}
+a.inline:hover{border-bottom-color:var(--accent)}
+ul,ol{margin:0 0 16px 20px;color:var(--txt-2)}
+li{margin-bottom:8px;max-width:76ch}
+code{font-family:var(--mono);font-size:.88em;background:rgba(255,255,255,.07);padding:2px 6px;border-radius:5px;color:var(--teal)}
+
+/* ============ CARDS ============ */
+.grid{display:grid;gap:16px;margin:22px 0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.card{
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);
+  padding:22px;transition:.2s;position:relative;overflow:hidden;
+}
+.card:hover{border-color:var(--line-2);background:var(--panel-2);transform:translateY(-2px)}
+.card h4{margin-top:0}
+.card p:last-child{margin-bottom:0}
+.card-ico{font-size:20px;margin-bottom:12px;display:block;line-height:1}
+.stat{text-align:left}
+.stat .n{font-size:clamp(26px,3.6vw,36px);font-weight:730;letter-spacing:-.03em;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--txt-3);margin-top:10px;line-height:1.4}
+.stat .src{font-size:10.5px;color:var(--txt-3);opacity:.65;margin-top:8px;font-family:var(--mono)}
+
+/* ============ CALLOUTS ============ */
+.callout{
+  border-left:3px solid var(--accent);background:rgba(108,140,255,.06);
+  padding:18px 22px;border-radius:0 var(--r) var(--r) 0;margin:24px 0;
+}
+.callout.warn{border-left-color:var(--red);background:rgba(255,107,122,.06)}
+.callout.gold{border-left-color:var(--gold);background:rgba(232,181,82,.06)}
+.callout.teal{border-left-color:var(--teal);background:rgba(61,218,215,.06)}
+.callout.green{border-left-color:var(--green);background:rgba(74,222,138,.06)}
+.callout-t{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:680;margin-bottom:8px;color:var(--accent)}
+.callout.warn .callout-t{color:var(--red)}
+.callout.gold .callout-t{color:var(--gold)}
+.callout.teal .callout-t{color:var(--teal)}
+.callout.green .callout-t{color:var(--green)}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+
+/* ============ PROMPT BLOCKS ============ */
+.prompt{
+  border:1px solid var(--line);border-radius:var(--r);background:rgba(0,0,0,.34);
+  margin:20px 0;overflow:hidden;
+}
+.prompt-head{
+  display:flex;align-items:center;gap:12px;padding:12px 16px;
+  background:rgba(255,255,255,.035);border-bottom:1px solid var(--line);
+}
+.prompt-tag{
+  font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:680;
+  color:var(--accent);padding:4px 9px;border-radius:6px;background:rgba(108,140,255,.12);
+}
+.prompt-tag.analista{color:var(--teal);background:rgba(61,218,215,.12)}
+.prompt-tag.socio{color:var(--gold);background:rgba(232,181,82,.12)}
+.prompt-name{font-size:13.5px;font-weight:600;flex:1;min-width:0}
+.copy{
+  border:1px solid var(--line);background:var(--panel);color:var(--txt-2);
+  font-family:inherit;font-size:11.5px;font-weight:600;padding:6px 13px;border-radius:7px;
+  cursor:pointer;transition:.16s;white-space:nowrap;
+}
+.copy:hover{background:var(--panel-2);color:var(--txt);border-color:var(--line-2)}
+.copy.done{background:rgba(74,222,138,.16);color:var(--green);border-color:rgba(74,222,138,.35)}
+.prompt pre{
+  padding:18px;font-family:var(--mono);font-size:12.6px;line-height:1.72;
+  color:#cdd6ec;white-space:pre-wrap;word-break:break-word;overflow-x:auto;
+}
+.prompt pre .k{color:var(--accent-2);font-weight:600}
+.prompt pre .v{color:var(--gold)}
+.prompt pre .c{color:var(--txt-3);font-style:italic}
+
+/* ============ COMPARE ============ */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+@media(max-width:800px){.compare{grid-template-columns:1fr}}
+.cmp{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:rgba(0,0,0,.24)}
+.cmp-h{padding:11px 16px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:680;border-bottom:1px solid var(--line)}
+.cmp.bad .cmp-h{background:rgba(255,107,122,.1);color:var(--red)}
+.cmp.good .cmp-h{background:rgba(74,222,138,.1);color:var(--green)}
+.cmp-b{padding:16px;font-family:var(--mono);font-size:12.2px;line-height:1.7;color:#cdd6ec;white-space:pre-wrap}
+.cmp-note{padding:12px 16px;border-top:1px solid var(--line);font-size:12.5px;color:var(--txt-3)}
+
+/* ============ TABLE ============ */
+.tbl-wrap{overflow-x:auto;margin:22px 0;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13.6px;min-width:520px}
+th{
+  text-align:left;padding:13px 16px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--txt-3);font-weight:680;background:rgba(255,255,255,.035);border-bottom:1px solid var(--line);
+}
+td{padding:13px 16px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--txt-2);vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+td b{color:var(--txt);font-weight:620}
+.yes{color:var(--green);font-weight:650}
+.no{color:var(--red);font-weight:650}
+.mid{color:var(--gold);font-weight:650}
+
+/* ============ STEPS ============ */
+.steps{counter-reset:s;margin:24px 0}
+.step{
+  position:relative;padding:0 0 26px 52px;border-left:1px solid var(--line);margin-left:16px;
+}
+.step:last-child{border-left-color:transparent;padding-bottom:0}
+.step::before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:-16px;top:-2px;width:32px;height:32px;border-radius:10px;
+  background:var(--bg-2);border:1px solid var(--line-2);display:grid;place-items:center;
+  font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);
+}
+.step h4{margin-top:0}
+
+/* ============ COMITE FRAMEWORK ============ */
+.comite{display:grid;gap:10px;margin:26px 0}
+.cm{
+  display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start;
+  padding:18px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);
+  transition:.2s;
+}
+.cm:hover{border-color:var(--line-2);background:var(--panel-2)}
+.cm-l{
+  font-size:30px;font-weight:760;line-height:1;letter-spacing:-.04em;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.cm-t{font-size:15.5px;font-weight:650;margin-bottom:4px}
+.cm-d{font-size:13.6px;color:var(--txt-2);margin-bottom:8px}
+.cm-e{font-size:12.4px;color:var(--txt-3);font-family:var(--mono);background:rgba(0,0,0,.3);padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.05);line-height:1.6}
+
+/* ============ EXERCISE ============ */
+.ex{
+  border:1px solid rgba(160,108,255,.28);border-radius:var(--r);
+  background:linear-gradient(160deg,rgba(160,108,255,.09),rgba(108,140,255,.04));
+  padding:24px;margin:22px 0;
+}
+.ex-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ex-badge{
+  font-size:10.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--accent-2);
+  background:rgba(160,108,255,.16);padding:5px 11px;border-radius:6px;
+}
+.ex-title{font-size:17px;font-weight:660;flex:1;min-width:200px}
+.timer{
+  display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.35);border:1px solid var(--line);
+  border-radius:9px;padding:5px 6px 5px 13px;
+}
+.timer-d{font-family:var(--mono);font-size:15px;font-weight:700;color:var(--txt);font-variant-numeric:tabular-nums;min-width:52px}
+.timer-b{
+  border:0;background:var(--grad);color:#fff;font-family:inherit;font-size:11.5px;font-weight:650;
+  padding:6px 12px;border-radius:6px;cursor:pointer;transition:.16s;
+}
+.timer-b:hover{filter:brightness(1.12)}
+.timer-b.rst{background:var(--panel-2);color:var(--txt-2)}
+.timer.done .timer-d{color:var(--green)}
+
+/* ============ CHECKLIST ============ */
+.chk{list-style:none;margin:16px 0 0 0}
+.chk li{
+  display:flex;align-items:flex-start;gap:12px;padding:11px 14px;margin-bottom:8px;
+  border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.2);
+  cursor:pointer;transition:.16s;font-size:13.8px;color:var(--txt-2);
+}
+.chk li:hover{border-color:var(--line-2);background:rgba(0,0,0,.3)}
+.chk li.on{border-color:rgba(74,222,138,.3);background:rgba(74,222,138,.07)}
+.chk li.on .box{background:var(--green);border-color:var(--green)}
+.chk li.on .box::after{opacity:1}
+.chk li.on span{color:var(--txt-3);text-decoration:line-through}
+.box{
+  width:19px;height:19px;border:1.5px solid var(--line-2);border-radius:6px;flex-shrink:0;
+  margin-top:1px;position:relative;transition:.16s;
+}
+.box::after{
+  content:"";position:absolute;left:5.5px;top:2px;width:5px;height:9.5px;
+  border:solid #06070b;border-width:0 2.2px 2.2px 0;transform:rotate(45deg);opacity:0;transition:.16s;
+}
+
+/* ============ ACCORDION ============ */
+.acc{border:1px solid var(--line);border-radius:var(--r);margin:12px 0;overflow:hidden;background:var(--panel)}
+.acc summary{
+  padding:16px 20px;cursor:pointer;font-weight:620;font-size:15px;list-style:none;
+  display:flex;align-items:center;gap:12px;transition:.16s;
+}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::before{
+  content:"+";font-family:var(--mono);font-size:17px;color:var(--accent);width:20px;flex-shrink:0;transition:.2s;
+}
+.acc[open] summary::before{content:"−"}
+.acc summary:hover{background:var(--panel-2)}
+.acc-b{padding:0 20px 20px 52px}
+.acc-b p:last-child,.acc-b ul:last-child{margin-bottom:0}
+
+/* ============ HOMEWORK / NEXT ============ */
+.next{
+  border:1px solid var(--line);border-radius:18px;padding:32px;margin-top:20px;
+  background:linear-gradient(150deg,rgba(108,140,255,.1),rgba(160,108,255,.05));
+}
+.next h3{margin-top:0}
+.next-link{
+  display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:13px 22px;
+  background:var(--grad);color:#fff;text-decoration:none;border-radius:11px;font-weight:640;font-size:14.5px;
+  box-shadow:0 6px 22px rgba(108,140,255,.32);transition:.2s;
+}
+.next-link:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(108,140,255,.42)}
+
+/* ============ TRACK VISIBILITY ============ */
+[data-track]{transition:opacity .2s}
+body.filter-analista [data-track="socio"]{display:none}
+body.filter-socio [data-track="analista"]{display:none}
+.track-flag{
+  display:inline-flex;align-items:center;gap:6px;font-size:10.5px;letter-spacing:.09em;
+  text-transform:uppercase;font-weight:700;padding:4px 9px;border-radius:6px;margin-bottom:12px;
+}
+.track-flag.analista{color:var(--teal);background:rgba(61,218,215,.12);border:1px solid rgba(61,218,215,.25)}
+.track-flag.socio{color:var(--gold);background:rgba(232,181,82,.12);border:1px solid rgba(232,181,82,.25)}
+
+/* ============ FOOTER ============ */
+footer{
+  border-top:1px solid var(--line);margin-top:60px;padding-top:28px;
+  font-size:12.5px;color:var(--txt-3);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+}
+footer a{color:var(--txt-3);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{color:var(--txt-2);border-bottom-color:var(--line-2)}
+
+/* ============ REVEAL ============ */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.2,.7,.3,1),transform .5s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:1050px){
+  .shell{grid-template-columns:1fr;gap:0;padding:62px 20px 90px}
+  .rail{display:none}
+  .main{padding-top:32px}
+}
+@media(max-width:620px){
+  .topbar-in{padding:0 16px;gap:12px}
+  .lesson-chips{display:none}
+  .shell{padding:62px 16px 80px}
+  .prompt pre{font-size:11.8px;padding:14px}
+  .cm{grid-template-columns:40px 1fr;gap:12px;padding:15px}
+  .cm-l{font-size:24px}
+  .ex{padding:18px}
+}
+@media print{
+  body::before,body::after{display:none}
+  .topbar,.rail,.track-bar,.copy,.timer{display:none}
+  body{background:#fff;color:#000}
+  .shell{grid-template-columns:1fr;padding:0}
+  .card,.prompt,.callout{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <div class="brand-mark">IB</div>
+      <div><small>BM Partners × TESS Capital</small><b>IB com IA</b></div>
+    </div>
+    <div class="topbar-spacer"></div>
+    <div class="lesson-chips">
+      <a class="lchip on" href="aula-1-fundacao.html">01 Fundação</a>
+      <a class="lchip" href="aula-2-execucao.html">02 Execução</a>
+      <a class="lchip" href="aula-3-originacao.html">03 Originação</a>
+      <a class="lchip" href="aula-4-escala.html">04 Escala</a>
+    </div>
+  </div>
+  <div class="progress-rail"><div class="progress-bar" id="pbar"></div></div>
+</div>
+
+<div class="shell">
+
+  <nav class="rail">
+    <div class="rail-title">Nesta aula</div>
+    <a href="#contexto"><span>01</span>Por que agora</a>
+    <a href="#modelo"><span>02</span>O que o Claude é</a>
+    <a href="#gratis"><span>03</span>Trabalhar no plano grátis</a>
+    <a href="#comite"><span>04</span>O prompt de comitê</a>
+    <a href="#antes-depois"><span>05</span>Antes e depois</a>
+    <a href="#projects"><span>06</span>Os 5 Projects da casa</a>
+    <a href="#sigilo"><span>07</span>Sigilo e responsabilidade</a>
+    <a href="#exercicios"><span>08</span>Exercícios</a>
+    <a href="#casa"><span>09</span>Lição de casa</a>
+    <a href="#cola"><span>10</span>Cola rápida</a>
+  </nav>
+
+  <main class="main">
+
+    <div class="hero">
+      <div class="eyebrow"><span class="dot"></span> Aula 1 de 4 · Fundação</div>
+      <h1>Instalar um <em>analista que não dorme</em> na mesa</h1>
+      <p class="lede">Antes de qualquer truque, uma base sólida: o que essa ferramenta realmente faz, onde ela mente, como falar com ela em linguagem de banco de investimento — e como montar a infraestrutura da casa <strong>sem gastar um real</strong>.</p>
+      <div class="meta-row">
+        <div class="meta">⏱ <b>90 min</b> ao vivo</div>
+        <div class="meta">🎯 <b>3 exercícios</b> cronometrados</div>
+        <div class="meta">📦 Entregável: <b>5 Projects</b> configurados</div>
+        <div class="meta">💳 Custo: <b>R$ 0</b></div>
+      </div>
+
+      <div class="track-bar">
+        <p><b>Trilha única, dois chapéus.</b> O mesmo tema visto pelo lado de quem executa e pelo lado de quem origina. Filtre o conteúdo pelo seu papel — ou deixe em "Ambos" para a aula ao vivo.</p>
+        <div class="track-btns">
+          <button class="tbtn on" data-track="todos">Ambos</button>
+          <button class="tbtn" data-track="analista">Analista</button>
+          <button class="tbtn" data-track="socio">Sócio</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 01 CONTEXTO ============ -->
+    <section id="contexto">
+      <div class="sec-head">
+        <div class="sec-num">01</div>
+        <div>
+          <h2>Por que agora, e não daqui a dois anos</h2>
+          <div class="sec-sub">O mercado que vocês operam mudou de regime. A ferramenta que corta o custo de operar nesse regime também.</div>
+        </div>
+      </div>
+
+      <p>O argumento não é "IA é o futuro". O argumento é aritmético e cabe em três fatos do mercado de vocês em 2026.</p>
+
+      <div class="grid g4 rv">
+        <div class="card stat">
+          <div class="n">256</div>
+          <div class="l">transações de M&A no Brasil no 1º tri de 2026 — <b>queda de 43%</b> no número de deals</div>
+          <div class="src">TTR / Times Brasil</div>
+        </div>
+        <div class="card stat">
+          <div class="n">+114%</div>
+          <div class="l">de alta no <b>valor</b> agregado (US$ 17,7 bi). Menos deals, deals maiores, disputa mais acirrada por mandato</div>
+          <div class="src">TTR / Times Brasil</div>
+        </div>
+        <div class="card stat">
+          <div class="n">2.466</div>
+          <div class="l">empresas em recuperação judicial ao fim de 2025 — <b>recorde histórico</b>, +13% sobre 2024</div>
+          <div class="src">Serasa Experian</div>
+        </div>
+        <div class="card stat">
+          <div class="n">R$ 52,3 bi</div>
+          <div class="l">projeção de NPL cedido ao mercado secundário em 2026, contra R$ 30,2 bi em 2025</div>
+          <div class="src">Deloitte</div>
+        </div>
+      </div>
+
+      <p>Leia os quatro juntos: <strong>menos mandatos disponíveis, mais concorrência por cada um, e um estoque enorme de situação estressada esperando quem tiver capacidade de analisar rápido.</strong> Em um mercado assim, a boutique que ganha não é a que tem o maior time — é a que consegue chegar antes, com material melhor, sem inflar folha.</p>
+
+      <div class="callout gold rv">
+        <div class="callout-t">A tese da casa, nas palavras do Pedro</div>
+        <p>No artigo publicado no NeoFeed, Pedro Grzywacz descreve o momento como a <strong>era do M&A defensivo</strong>: empresas que se alavancaram quando o custo de capital real rondava 3% agora operam com juro real de outro patamar, e "empresas que não estavam à venda passam a considerar uma transação como mecanismo de preservação de valor". Fundos locais recuam, estratégicos multinacionais avançam arbitrando valuation comprimido.</p>
+        <p style="margin-top:10px">Isso tem uma consequência operacional direta: <strong>o universo de alvos explodiu, mas cada alvo vale menos por deal.</strong> Só fecha a conta quem consegue cobrir muito mais empresa com o mesmo time. É exatamente isso que a IA resolve.</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="card rv" data-track="socio">
+          <span class="track-flag socio">Chapéu de sócio</span>
+          <h4>O que muda no seu dia</h4>
+          <p>Originação deixa de ser função de agenda e vira função de cobertura. Se você consegue ler 40 balanços de um setor em uma tarde em vez de 4, sua tese setorial deixa de ser opinião e vira mapa. E mapa vende mandato.</p>
+        </div>
+        <div class="card rv" data-track="analista">
+          <span class="track-flag analista">Chapéu de analista</span>
+          <h4>O que muda no seu dia</h4>
+          <p>Em special situations o gargalo nunca foi o modelo — é a leitura. Plano de RJ, laudo de avaliação, edital, quadro de credores, contrato de cessão. Centenas de páginas por oportunidade. É aqui que a alavanca é maior e ninguém está usando direito.</p>
+        </div>
+      </div>
+
+      <div class="callout rv">
+        <div class="callout-t">O número que importa nesta aula</div>
+        <p>Uma hora de analista de IB no Brasil custa, na conta cheia (salário + encargos + bônus + estrutura), algo entre <strong>R$ 120 e R$ 300</strong>. O plano grátis do Claude custa zero e o plano Pro custa cerca de <strong>US$ 17–20/mês</strong>. Se em um mês inteiro a ferramenta economizar <strong>uma única hora</strong>, ela já se pagou várias vezes. Todo o resto desse curso é sobre transformar "uma hora" em "vinte horas".</p>
+      </div>
+    </section>
+
+    <!-- ============ 02 MODELO ============ -->
+    <section id="modelo">
+      <div class="sec-head">
+        <div class="sec-num">02</div>
+        <div>
+          <h2>O que o Claude é — e as três coisas que ele não é</h2>
+          <div class="sec-sub">Modelo mental correto na cabeça = 80% dos erros de uso desaparecem.</div>
+        </div>
+      </div>
+
+      <p>Pense no Claude como <strong>um analista sênior extremamente bem-lido, com raciocínio muito bom, memória de curtíssimo prazo e nenhuma vergonha de estar errado</strong>. Ele lê o que você põe na frente dele, raciocina em cima e escreve. Ponto. Toda técnica desse curso é consequência dessa frase.</p>
+
+      <div class="grid g3 rv">
+        <div class="card">
+          <span class="card-ico">🚫</span>
+          <h4>Não é um banco de dados</h4>
+          <p>Ele não "consulta" a receita da Verde Campo. Se você não colar o número, ele vai <b>estimar com cara de certeza</b>. Número sem fonte colada por você é ficção plausível. Trate assim, sempre.</p>
+        </div>
+        <div class="card">
+          <span class="card-ico">🧮</span>
+          <h4>Não é uma calculadora</h4>
+          <p>Aritmética longa de cabeça erra. A regra: para qualquer conta que vai para um material de cliente, <b>peça que ele escreva e rode o código</b> (ele executa Python e gera planilha). Conta feita em prosa não entra em CIM.</p>
+        </div>
+        <div class="card">
+          <span class="card-ico">🧠</span>
+          <h4>Não lembra da conversa de ontem</h4>
+          <p>Cada conversa começa do zero, a não ser que você use <b>Projects</b> e a memória. Por isso a seção 06 dessa aula existe — sem infraestrutura, você reexplica quem vocês são todo dia.</p>
+        </div>
+      </div>
+
+      <h3>Os três conceitos que você precisa saber de verdade</h3>
+
+      <details class="acc">
+        <summary>Janela de contexto — a mesa de trabalho dele</summary>
+        <div class="acc-b">
+          <p>Tudo que ele "sabe" naquele momento é o que está na conversa: suas mensagens, os arquivos anexados, as respostas anteriores. Isso é a janela de contexto. Ela é grande, mas finita.</p>
+          <p><strong>Consequência prática:</strong> conversa longa e bagunçada degrada a qualidade. Um deal, uma conversa. Terminou o entregável, abra outra. Não use a mesma thread para o CIM da empresa A e o screening do setor B — ele começa a misturar.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Alucinação — por que ela acontece e como neutralizar</summary>
+        <div class="acc-b">
+          <p>O modelo é otimizado para produzir a continuação mais plausível. Quando falta informação, "plausível" ganha de "vazio". Ele preenche. Não é má-fé, é o mecanismo.</p>
+          <p><strong>Os três antídotos, em ordem de força:</strong></p>
+          <ol>
+            <li><b>Cole o insumo.</b> Fato colado não precisa ser inventado. 90% do problema morre aqui.</li>
+            <li><b>Force a marcação.</b> Exija na instrução: "marque com <code>[SUPOSIÇÃO]</code> tudo que não veio do material que anexei e liste todas as suposições no fim".</li>
+            <li><b>Dê permissão para não saber.</b> "Se o material não permitir responder, escreva 'não consta' — não estime." Sem essa licença explícita, ele estima.</li>
+          </ol>
+          <div class="callout warn" style="margin-top:14px">
+            <div class="callout-t">Regra inegociável da casa</div>
+            <p>Nenhum número gerado por IA vai para material de cliente sem alguém ter olhado a fonte. A IA redige o material; a responsabilidade fiduciária continua sendo de vocês, sem atenuante.</p>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>Temperatura da instrução — vago produz vago</summary>
+        <div class="acc-b">
+          <p>Não existe "prompt mágico". Existe instrução com especificação suficiente. A qualidade da saída é quase linear na quantidade de restrição útil que você dá: papel, público, formato, extensão, o que não fazer, critério de aceitação.</p>
+          <p>Isso é literalmente o mesmo trabalho que você faz ao briefar um estagiário na segunda-feira. Quem briefa bem gente, briefa bem IA. É a mesma competência.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ============ 03 GRÁTIS ============ -->
+    <section id="gratis">
+      <div class="sec-head">
+        <div class="sec-num">03</div>
+        <div>
+          <h2>Fazer tudo isso no plano grátis</h2>
+          <div class="sec-sub">Premissa deste curso: nada aqui exige assinatura. Onde o plano pago ajuda de verdade, eu aviso.</div>
+        </div>
+      </div>
+
+      <p>O plano grátis do Claude é mais generoso do que a maioria imagina. O que ele te dá — e que é tudo de que vocês precisam para as quatro aulas:</p>
+
+      <div class="tbl-wrap rv">
+        <table>
+          <thead><tr><th>Recurso</th><th style="width:90px">Grátis</th><th style="width:90px">Pro</th><th>Por que importa para vocês</th></tr></thead>
+          <tbody>
+            <tr><td><b>Chat + raciocínio estendido</b></td><td class="yes">Sim</td><td class="yes">Sim</td><td>O motor. É onde 100% do trabalho analítico acontece.</td></tr>
+            <tr><td><b>Anexar arquivos</b> (PDF, xlsx, docx)</td><td class="yes">Sim</td><td class="yes">Sim</td><td>Plano de RJ, balanço, contrato, edital. O insumo do trabalho de vocês.</td></tr>
+            <tr><td><b>Projects</b></td><td class="mid">Até 5</td><td class="yes">Ilimitado</td><td>Cinco é exatamente o que a arquitetura da seção 06 precisa. Coincidência feliz.</td></tr>
+            <tr><td><b>Busca na web</b></td><td class="yes">Sim</td><td class="yes">Sim</td><td>Screening, notícia de setor, checagem de fato, monitoramento de gatilho.</td></tr>
+            <tr><td><b>Criar arquivos</b> (xlsx, docx, pptx) e rodar código</td><td class="yes">Sim</td><td class="yes">Sim</td><td>Modelo em planilha de verdade, com fórmula. Não é print, é arquivo.</td></tr>
+            <tr><td><b>Memória entre conversas</b></td><td class="yes">Sim</td><td class="yes">Sim</td><td>Ele passa a lembrar de como vocês trabalham sem você repetir.</td></tr>
+            <tr><td><b>Volume de uso</b></td><td class="mid">Básico</td><td class="yes">~5×</td><td>O único limite real. Estratégia de economia logo abaixo.</td></tr>
+            <tr><td><b>Claude Code / Cowork</b></td><td class="no">Não</td><td class="yes">Sim</td><td>Automação de pastas e pipeline. Assunto da Aula 4 — só se valer a pena.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout teal rv">
+        <div class="callout-t">Como não bater no limite do plano grátis</div>
+        <ul style="margin-bottom:0">
+          <li><b>Uma mensagem grande vale mais que dez pequenas.</b> Junte o pedido inteiro: contexto + material + formato + critério, tudo de uma vez. Ping-pong queima cota.</li>
+          <li><b>Anexe em vez de colar em pedaços.</b> Um PDF anexado consome menos idas e vindas que o mesmo conteúdo picado em cinco mensagens.</li>
+          <li><b>Use as Instruções do Project.</b> O que está lá não precisa ser redigitado em cada conversa.</li>
+          <li><b>Peça o entregável completo já formatado.</b> Não peça "me dá um esboço" para depois pedir "agora desenvolve". Peça a coisa pronta e edite.</li>
+          <li><b>O limite reseta em janelas de ~5 horas.</b> Se bateu, o trabalho pesado da manhã e o da tarde caem em janelas diferentes. Planeje o dia assim.</li>
+        </ul>
+      </div>
+
+      <p><strong>Quando faz sentido pagar?</strong> Só quando o limite de uso passar a atrapalhar de fato — normalmente quando as duas pessoas estiverem usando pesado, todo dia. Aí US$ 17/mês contra uma hora de analista é uma decisão trivial. A Aula 4 fecha essa conta com números de vocês. Até lá, grátis.</p>
+    </section>
+
+    <!-- ============ 04 COMITÊ ============ -->
+    <section id="comite">
+      <div class="sec-head">
+        <div class="sec-num">04</div>
+        <div>
+          <h2>O prompt de comitê — método C.O.M.I.T.Ê.</h2>
+          <div class="sec-sub">Seis blocos. Se os seis estiverem lá, a saída é apresentável. Se faltar um, você vai reescrever três vezes.</div>
+        </div>
+      </div>
+
+      <p>Não decore prompts. Decore a estrutura. Ela funciona para teaser, para memorando de red flags, para análise de plano de recuperação e para carta de aproximação — muda só o conteúdo dos blocos.</p>
+
+      <div class="comite">
+        <div class="cm rv">
+          <div class="cm-l">C</div>
+          <div>
+            <div class="cm-t">Contexto</div>
+            <div class="cm-d">Quem é a casa, qual o mandato, de que lado da mesa você está, quem é a contraparte. Sem isso ele escreve genérico de consultoria.</div>
+            <div class="cm-e">"Somos uma boutique independente de M&A em São Paulo. Estamos sell-side, mandato assinado, dono é fundador de segunda geração e quer liquidez parcial mantendo gestão."</div>
+          </div>
+        </div>
+        <div class="cm rv">
+          <div class="cm-l">O</div>
+          <div>
+            <div class="cm-t">Objetivo</div>
+            <div class="cm-d">O entregável exato, com nome de mercado. "Teaser de 2 páginas", "memorando de red flags", "quadro comparativo de propostas". Nunca "me ajuda com".</div>
+            <div class="cm-e">"Objetivo: um blind profile de 1 página para primeira abordagem de compradores estratégicos, sem revelar a identidade da empresa."</div>
+          </div>
+        </div>
+        <div class="cm rv">
+          <div class="cm-l">M</div>
+          <div>
+            <div class="cm-t">Material</div>
+            <div class="cm-d">O insumo. Anexado ou colado. <b>Este é o bloco que separa análise de invenção.</b> Se não tem material, diga explicitamente que não tem e o que ele pode assumir.</div>
+            <div class="cm-e">"Material: anexei o balanço de 2023–2025, a DRE gerencial e a ata da última reunião com o dono. Não use nada além disso."</div>
+          </div>
+        </div>
+        <div class="cm rv">
+          <div class="cm-l">I</div>
+          <div>
+            <div class="cm-t">Instruções e restrições</div>
+            <div class="cm-d">As regras da casa e as proibições. É aqui que mora o controle de qualidade — e as proibições valem mais que as ordens.</div>
+            <div class="cm-e">"Não cite o nome da empresa, do município nem de clientes. Não invente número: se não estiver no material, escreva 'n/d'. Não use adjetivo de marketing ('líder', 'inovadora')."</div>
+          </div>
+        </div>
+        <div class="cm rv">
+          <div class="cm-l">T</div>
+          <div>
+            <div class="cm-t">Template de saída</div>
+            <div class="cm-d">A forma exata. Seções, ordem, extensão, tom, idioma. Se você desenha o esqueleto, ele preenche. Se não desenha, ele inventa um.</div>
+            <div class="cm-e">"Formato: 1) Descrição do negócio (4 linhas) 2) Destaques financeiros (tabela: Receita, EBITDA, margem, 3 anos) 3) Racional estratégico (3 bullets) 4) Perfil do investidor buscado. Máx. 350 palavras. Português formal de mercado."</div>
+          </div>
+        </div>
+        <div class="cm rv">
+          <div class="cm-l">Ê</div>
+          <div>
+            <div class="cm-t">Ênfase — o critério de aceitação</div>
+            <div class="cm-d">O bloco que quase ninguém usa e que mais melhora o resultado: diga como você vai <b>julgar</b> a resposta. Ele passa a se auto-corrigir contra esse critério.</div>
+            <div class="cm-e">"Antes de entregar, revise contra estes critérios: (a) nenhum número sem origem no material; (b) nada que permita identificar a empresa; (c) cabe em 1 página A4. Liste ao final as suposições que você teve que fazer e as 3 perguntas que eu deveria fazer ao cliente."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout green rv">
+        <div class="callout-t">O rabo do prompt que vale ouro</div>
+        <p>Termine praticamente todo pedido analítico com esta frase. É o hábito de maior retorno do curso inteiro:</p>
+        <p style="font-family:var(--mono);font-size:13px;margin-top:10px;background:rgba(0,0,0,.35);padding:12px 14px;border-radius:9px;line-height:1.7">"Ao final, liste: (1) as suposições que você precisou fazer, (2) o que no material está faltando para fechar essa análise, e (3) as três perguntas que eu deveria fazer ao cliente antes da próxima reunião."</p>
+        <p style="margin-top:10px">O item (3) sozinho já pagou o curso. Ele transforma um entregável em uma pauta de reunião.</p>
+      </div>
+    </section>
+
+    <!-- ============ 05 ANTES E DEPOIS ============ -->
+    <section id="antes-depois">
+      <div class="sec-head">
+        <div class="sec-num">05</div>
+        <div>
+          <h2>Antes e depois, mesma tarefa</h2>
+          <div class="sec-sub">Um pedido de valuation preliminar. Veja o que muda.</div>
+        </div>
+      </div>
+
+      <div class="compare rv">
+        <div class="cmp bad">
+          <div class="cmp-h">✕ Como quase todo mundo pede</div>
+          <div class="cmp-b">Faz um valuation dessa empresa de logística
+aqui pra mim, é uma transportadora de médio
+porte em SP.</div>
+          <div class="cmp-note">O que volta: um texto genérico sobre metodologias de valuation, múltiplos "de mercado" que ele estimou do nada, e uma faixa de valor sem lastro nenhum. Inútil e perigoso — porque parece bom.</div>
+        </div>
+        <div class="cmp good">
+          <div class="cmp-h">✓ Prompt de comitê</div>
+          <div class="cmp-b">CONTEXTO: boutique de M&A independente, SP.
+Sell-side, mandato assinado. Alvo: transportadora
+rodoviária de carga fracionada, controle familiar,
+dono quer vender 100%.
+
+OBJETIVO: nota interna de valuation preliminar
+para discussão de faixa de preço com o sócio,
+antes de irmos ao mercado.
+
+MATERIAL: anexei DRE e balanço 2023–2025 e o
+relatório gerencial de frota. Use só isso.
+
+INSTRUÇÕES: não estime múltiplo de memória —
+se precisar de comparável, use a busca na web e
+cite a fonte com link e data. Normalize o EBITDA
+retirando os itens não recorrentes que você
+identificar no material e explique cada ajuste.
+Se um dado faltar, escreva "n/d".
+
+TEMPLATE: 1) EBITDA reportado vs. ajustado
+(tabela) 2) Dívida líquida e capital de giro
+3) Faixa de EV por múltiplo (baixo/médio/alto)
+com o comparável de cada um 4) Riscos que
+derrubam o múltiplo 5) Suposições.
+Máx. 700 palavras + a planilha de apoio em .xlsx
+com as fórmulas visíveis.
+
+ÊNFASE: critério de aceitação — todo número deve
+ser rastreável ao material ou a uma fonte citada.
+Ao final liste o que falta no material e as 3
+perguntas para o cliente.</div>
+          <div class="cmp-note">O que volta: uma nota que o sócio consegue ler numa reunião, com ajustes de EBITDA explicados, comparáveis com link, e uma lista honesta do que ainda não dá para afirmar. Mais uma planilha auditável.</div>
+        </div>
+      </div>
+
+      <p>Sim, o segundo é mais longo. Levou <strong>três minutos a mais para escrever e economizou quarenta</strong> de retrabalho. E, o mais importante: ele é <strong>reutilizável</strong> — troque o setor e o material e é o mesmo prompt no próximo mandato. É assim que se constrói a biblioteca da casa, que é o tema da Aula 2.</p>
+    </section>
+
+    <!-- ============ 06 PROJECTS ============ -->
+    <section id="projects">
+      <div class="sec-head">
+        <div class="sec-num">06</div>
+        <div>
+          <h2>Os 5 Projects da casa</h2>
+          <div class="sec-sub">A infraestrutura. Trinta minutos hoje que economizam contexto repetido todos os dias.</div>
+        </div>
+      </div>
+
+      <p>Um <strong>Project</strong> é um espaço de trabalho com instruções fixas e arquivos de conhecimento. Tudo que você põe nas instruções vale automaticamente para toda conversa dentro dele — você para de reexplicar quem vocês são, como escrevem e o que não pode.</p>
+      <p>O plano grátis dá exatamente cinco. Use assim:</p>
+
+      <div class="steps rv">
+        <div class="step">
+          <h4>Project 1 — Originação BM <span style="font-size:12px;color:var(--gold);font-weight:600">· chapéu de sócio</span></h4>
+          <p>Tese setorial, mapas de alvos, monitoramento de gatilhos, cartas de aproximação, conteúdo de autoridade. Conhecimento a subir: o artigo do NeoFeed, o site da casa, a lista de transações do track record, os setores prioritários.</p>
+        </div>
+        <div class="step">
+          <h4>Project 2 — Deal Ativo <span style="font-size:12px;color:var(--teal);font-weight:600">· chapéu de analista</span></h4>
+          <p>Um mandato por vez. Teaser, CIM, modelo, Q&A do comprador, atas. Conhecimento: material do cliente <b>anonimizado</b>. Quando o deal fecha, esvazie e reutilize para o próximo.</p>
+        </div>
+        <div class="step">
+          <h4>Project 3 — Special Situations <span style="font-size:12px;color:var(--teal);font-weight:600">· chapéu de analista</span></h4>
+          <p>O território da TESS. Leitura de plano de RJ, quadro de credores, laudo, edital, cálculo de deságio e waterfall de recuperação, análise de DIP. Conhecimento: a Lei 11.101/2005 comentada, o seu checklist de análise de plano, os precedentes que você usa como régua.</p>
+        </div>
+        <div class="step">
+          <h4>Project 4 — Inteligência de Mercado</h4>
+          <p>Setores, múltiplos, notícias, movimentos de concorrentes, players ativos. É o Project que alimenta os outros três. Conhecimento: seus relatórios de referência, tabelas de múltiplos que você já validou.</p>
+        </div>
+        <div class="step">
+          <h4>Project 5 — Comitê &amp; Revisão</h4>
+          <p>O Project onde você <b>critica</b> em vez de produzir. Cola aqui o material pronto e pede o ataque adversarial: o que um comprador destruiria, o que o comitê de crédito perguntaria, onde está frágil. Instrução fixa: "seu papel é achar o furo, não elogiar". Detalhado na Aula 4.</p>
+        </div>
+      </div>
+
+      <h3>Instruções de Project — cole e adapte</h3>
+      <p>Abra o Project, vá em instruções personalizadas e cole. Isso é a coisa mais alavancada que vocês vão fazer hoje.</p>
+
+      <div class="prompt rv">
+        <div class="prompt-head">
+          <span class="prompt-tag socio">Project 1</span>
+          <span class="prompt-name">Instruções — Originação BM Partners</span>
+          <button class="copy">Copiar</button>
+        </div>
+<pre><span class="k">QUEM SOMOS</span>
+Boutique independente de assessoria financeira em São Paulo (Itaim Bibi),
+fundada em 2020. Atuamos em M&A, crédito estruturado, corporate finance
+e real estate. Track record inclui operações com Coca-Cola/Verde Campo,
+Subway/South Rock, RB Benefícios/Edenred e captações relevantes. Modelo:
+atendimento direto por sócio, sem camada de júnior entre cliente e decisão.
+
+<span class="k">TESE DE MERCADO ATUAL</span>
+Operamos na era do M&A defensivo: juro real elevado empurra empresas
+alavancadas para transação como preservação de valor, fundos locais
+recuam e estratégicos multinacionais arbitram valuation comprimido.
+Nosso alvo típico: empresa de controle familiar, receita entre
+R$ 50 mm e R$ 800 mm, com pressão de estrutura de capital, sucessão
+mal resolvida ou necessidade de sócio para consolidar.
+
+<span class="k">COMO VOCÊ DEVE TRABALHAR</span>
+- Português do Brasil, registro formal de mercado financeiro. Sem
+  jargão de consultoria, sem adjetivo de marketing, sem "sinergia"
+  usada como enfeite.
+- Sempre distinga fato verificado de estimativa. Marque estimativa
+  com [SUPOSIÇÃO] e liste todas no final.
+- Nunca invente número, nome de empresa, múltiplo ou transação.
+  Se não sabe: "não consta". Se buscar na web, cite link e data.
+- Prefira tabela a parágrafo quando o conteúdo for comparativo.
+- Assuma interlocutor sofisticado: não explique o que é EBITDA.
+
+<span class="k">SEMPRE TERMINE COM</span>
+1) Suposições que precisou fazer
+2) O que falta para fechar a análise
+3) As 3 perguntas que devemos fazer ao cliente/alvo</pre>
+      </div>
+
+      <div class="prompt rv" data-track="analista">
+        <div class="prompt-head">
+          <span class="prompt-tag analista">Project 3</span>
+          <span class="prompt-name">Instruções — Special Situations</span>
+          <button class="copy">Copiar</button>
+        </div>
+<pre><span class="k">CONTEXTO</span>
+Trabalho com special situations: crédito estruturado, distress
+corporativo e ativos alternativos. Analiso oportunidades de aquisição
+de crédito, financiamento DIP, cessão de recebíveis e situações de
+reestruturação — judicial e extrajudicial — sob a Lei 11.101/2005.
+
+<span class="k">MEU CRITÉRIO DE DECISÃO É SEMPRE O MESMO</span>
+Qual é a recuperação esperada, em quanto tempo, com que grau de
+subordinação, e o que pode dar errado no caminho.
+
+<span class="k">COMO VOCÊ DEVE ANALISAR QUALQUER DOCUMENTO QUE EU ANEXAR</span>
+- Extraia primeiro os FATOS DUROS em tabela: valores, classes de
+  credor, prazos, carência, deságio, índice de correção, garantias,
+  condições suspensivas, cláusulas de vencimento antecipado.
+- Aponte página/cláusula de origem de cada item extraído. Sem
+  referência, não entra na tabela.
+- Depois separe: (a) o que o documento AFIRMA, (b) o que ele OMITE,
+  (c) o que é ambíguo e comporta duas leituras — descreva as duas.
+- Sinalize cláusulas que alteram a posição relativa de credores,
+  criam subordinação de fato ou permitem alienação de garantia.
+
+<span class="k">PROIBIÇÕES</span>
+- Não estime valor de recuperação sem base no documento.
+- Não dê opinião jurídica conclusiva; sinalize o ponto e diga que
+  exige parecer.
+- Não some valores de classes diferentes como se fossem homogêneos.
+
+<span class="k">SEMPRE TERMINE COM</span>
+Os 5 pontos que eu levaria a um comitê de investimento, e as
+3 perguntas que faria ao administrador judicial ou ao devedor.</pre>
+      </div>
+
+      <div class="callout rv">
+        <div class="callout-t">Sobre a memória</div>
+        <p>Além dos Projects, o Claude tem memória entre conversas. Vale gastar cinco minutos hoje dizendo a ele, uma vez, como vocês trabalham: <em>"Trabalho em uma boutique de M&A. Prefiro respostas em tabela, português formal de mercado, sem introdução e sem resumo do que eu pedi. Quando eu anexar demonstração financeira, comece sempre pela normalização do EBITDA."</em> Ele passa a aplicar sozinho.</p>
+      </div>
+    </section>
+
+    <!-- ============ 07 SIGILO ============ -->
+    <section id="sigilo">
+      <div class="sec-head">
+        <div class="sec-num">07</div>
+        <div>
+          <h2>Sigilo, NDA e responsabilidade</h2>
+          <div class="sec-sub">A parte chata que, se ignorada, encerra o assunto IA na casa de vocês no primeiro incidente.</div>
+        </div>
+      </div>
+
+      <p>Vocês assinam NDA. Vocês manuseiam informação que move preço. Isso não impede o uso de IA — impede o uso <strong>descuidado</strong>. Três camadas de disciplina:</p>
+
+      <div class="grid g3 rv">
+        <div class="card">
+          <span class="card-ico">🎭</span>
+          <h4>1. Anonimize por padrão</h4>
+          <p>Troque o nome da empresa por "a Companhia", do dono por "o Acionista", da cidade pela região. Os números podem ir; a <b>identificabilidade</b> é que é o risco. Um teaser é anônimo por definição — trabalhe sempre nesse padrão.</p>
+        </div>
+        <div class="card">
+          <span class="card-ico">🧯</span>
+          <h4>2. O teste do vazamento</h4>
+          <p>Antes de anexar, pergunte: "se este arquivo aparecesse amanhã no jornal, qual o tamanho do estrago?" Se a resposta for grande, anonimize primeiro ou trabalhe só com o extrato de números que você mesmo tirou.</p>
+        </div>
+        <div class="card">
+          <span class="card-ico">⚖️</span>
+          <h4>3. Confira antes de assinar</h4>
+          <p>A IA redige; vocês assinam. Todo número que sai em material com o logo da casa passa por conferência humana contra a fonte. Não existe "o Claude que fez". Existe você.</p>
+        </div>
+      </div>
+
+      <div class="callout warn rv">
+        <div class="callout-t">Cheque isso uma vez, na conta de vocês</div>
+        <ul style="margin-bottom:0">
+          <li>Nas <b>configurações de privacidade</b> da conta, verifique a opção de uso de conversas para melhoria de modelo e ajuste conforme a política que vocês querem adotar. Faça isso hoje, antes de subir qualquer material.</li>
+          <li>Se o mandato tiver NDA restritivo quanto a processamento por terceiros, a saída padrão é: <b>trabalhe com dados anonimizados e com números extraídos manualmente</b>, não com o documento original.</li>
+          <li>Material de empresa listada ou em processo com informação privilegiada: trate com o mesmo rigor que vocês já tratam e-mail. A ferramenta não muda a regra, só o meio.</li>
+        </ul>
+      </div>
+
+      <h4>O que nunca sobe</h4>
+      <ul>
+        <li>Documento identificável de mandato sob NDA restritivo, sem anonimização</li>
+        <li>Dado pessoal de terceiros sem necessidade — CPF, endereço, dado de saúde, folha nominal</li>
+        <li>Senha, chave de acesso, credencial de data room</li>
+        <li>Qualquer coisa que você não colaria em um e-mail para um consultor externo</li>
+      </ul>
+    </section>
+
+    <!-- ============ 08 EXERCÍCIOS ============ -->
+    <section id="exercicios">
+      <div class="sec-head">
+        <div class="sec-num">08</div>
+        <div>
+          <h2>Exercícios</h2>
+          <div class="sec-sub">Faça agora, com o cronômetro rodando. A aula só funciona com as mãos no teclado.</div>
+        </div>
+      </div>
+
+      <div class="ex rv">
+        <div class="ex-head">
+          <span class="ex-badge">Exercício 1</span>
+          <span class="ex-title">Provoque uma alucinação de propósito</span>
+          <div class="timer" data-min="5">
+            <span class="timer-d">05:00</span>
+            <button class="timer-b start">Iniciar</button>
+            <button class="timer-b rst">Zerar</button>
+          </div>
+        </div>
+        <p>Abra uma conversa nova e peça, sem anexar nada: <em>"Qual foi o EBITDA da [empresa média brasileira de capital fechado que você conhece] em 2024 e por qual múltiplo ela negociaria?"</em></p>
+        <p>Observe a confiança da resposta. Agora refaça acrescentando: <em>"Se você não tiver a informação, responda 'não consta' e não estime."</em> Compare as duas.</p>
+        <div class="callout" style="margin-bottom:0"><div class="callout-t">O que você deve levar dessa</div><p>A diferença entre as duas respostas é inteiramente sua. Essa é a lição central da aula.</p></div>
+      </div>
+
+      <div class="ex rv">
+        <div class="ex-head">
+          <span class="ex-badge">Exercício 2</span>
+          <span class="ex-title">Reescreva um pedido real seu em C.O.M.I.T.Ê.</span>
+          <div class="timer" data-min="12">
+            <span class="timer-d">12:00</span>
+            <button class="timer-b start">Iniciar</button>
+            <button class="timer-b rst">Zerar</button>
+          </div>
+        </div>
+        <p>Pense na última tarefa chata que você delegou (ou queria ter delegado) a alguém. Escreva o pedido nos seis blocos. Rode. Depois rode a versão preguiçosa de uma linha e compare lado a lado.</p>
+        <ul class="chk">
+          <li><span class="box"></span><span>Contexto: quem somos, que mandato, que lado da mesa</span></li>
+          <li><span class="box"></span><span>Objetivo: nome do entregável, não "me ajuda com"</span></li>
+          <li><span class="box"></span><span>Material: anexado ou colado — ou declaração explícita de que não há</span></li>
+          <li><span class="box"></span><span>Instruções: pelo menos duas proibições</span></li>
+          <li><span class="box"></span><span>Template: seções + extensão máxima</span></li>
+          <li><span class="box"></span><span>Ênfase: critério de aceitação + o rabo das 3 perguntas</span></li>
+        </ul>
+      </div>
+
+      <div class="ex rv">
+        <div class="ex-head">
+          <span class="ex-badge">Exercício 3</span>
+          <span class="ex-title">Monte os Projects da casa</span>
+          <div class="timer" data-min="25">
+            <span class="timer-d">25:00</span>
+            <button class="timer-b start">Iniciar</button>
+            <button class="timer-b rst">Zerar</button>
+          </div>
+        </div>
+        <p>Este é o entregável da aula. Ao fim dele, a infraestrutura está de pé e as próximas três aulas rodam em cima dela.</p>
+        <ul class="chk">
+          <li><span class="box"></span><span>Criar os 5 Projects com os nomes da seção 06</span></li>
+          <li><span class="box"></span><span>Colar as instruções no Project 1 (Originação) — adaptando o que estiver errado sobre a casa</span></li>
+          <li><span class="box"></span><span>Colar as instruções no Project 3 (Special Situations)</span></li>
+          <li><span class="box"></span><span>Subir ao Project 4 dois relatórios de mercado que vocês já confiam</span></li>
+          <li><span class="box"></span><span>Escrever a instrução do Project 5: "seu papel é achar o furo, não elogiar"</span></li>
+          <li><span class="box"></span><span>Contar ao Claude, uma vez, como vocês gostam de receber resposta (memória)</span></li>
+          <li><span class="box"></span><span>Revisar as configurações de privacidade da conta</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ 09 CASA ============ -->
+    <section id="casa">
+      <div class="sec-head">
+        <div class="sec-num">09</div>
+        <div>
+          <h2>Lição de casa até a Aula 2</h2>
+          <div class="sec-sub">Sem isso, a Aula 2 vira teoria.</div>
+        </div>
+      </div>
+
+      <div class="grid g2 rv">
+        <div class="card" data-track="socio">
+          <span class="track-flag socio">Pedro</span>
+          <h4>Traga um setor</h4>
+          <p>Escolha um setor onde você acredita que existe consolidação a acontecer nos próximos 18 meses e onde a BM tem ângulo. Traga o setor e, se tiver, 3 empresas que você já olhou. Vamos construir o mapa de alvos ao vivo na Aula 3 — mas a Aula 2 já vai usar isso.</p>
+        </div>
+        <div class="card" data-track="analista">
+          <span class="track-flag analista">Guilherme</span>
+          <h4>Traga um documento pesado</h4>
+          <p>Um plano de recuperação judicial, um edital, um laudo de avaliação ou um CIM recebido — <b>público ou anonimizado</b>. Quanto mais páginas, melhor a demonstração. É esse documento que vamos destrinchar em minutos na Aula 2.</p>
+        </div>
+      </div>
+
+      <ul class="chk rv">
+        <li><span class="box"></span><span>Usar o método C.O.M.I.T.Ê. em pelo menos 5 pedidos reais durante a semana</span></li>
+        <li><span class="box"></span><span>Anotar num arquivo os prompts que funcionaram — é o começo da biblioteca da casa</span></li>
+        <li><span class="box"></span><span>Anotar também as 2 vezes em que ele errou feio, e por quê. Vamos usar na Aula 4</span></li>
+      </ul>
+
+      <div class="next rv">
+        <h3>Aula 2 · Execução</h3>
+        <p>A linha de produção: teaser e CIM do zero, valuation com planilha auditável, memorando de red flags a partir de contrato, e a faixa de special situations — plano de RJ, quadro de credores, waterfall de recuperação e cálculo de deságio. Sai com uma biblioteca de prompts pronta.</p>
+        <a class="next-link" href="aula-2-execucao.html">Ir para a Aula 2 →</a>
+      </div>
+    </section>
+
+    <!-- ============ 10 COLA ============ -->
+    <section id="cola">
+      <div class="sec-head">
+        <div class="sec-num">10</div>
+        <div>
+          <h2>Cola rápida</h2>
+          <div class="sec-sub">Imprima. Cole na mesa. Use Ctrl+P.</div>
+        </div>
+      </div>
+
+      <div class="grid g2 rv">
+        <div class="card">
+          <h4>C.O.M.I.T.Ê.</h4>
+          <ul style="margin-bottom:0;font-size:14px">
+            <li><b>C</b>ontexto — quem somos, que mandato, que lado</li>
+            <li><b>O</b>bjetivo — o entregável com nome de mercado</li>
+            <li><b>M</b>aterial — anexe; sem material, é ficção</li>
+            <li><b>I</b>nstruções — as proibições valem mais que as ordens</li>
+            <li><b>T</b>emplate — seções, ordem, extensão, tom</li>
+            <li><b>Ê</b>nfase — como você vai julgar a resposta</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>As cinco regras duras</h4>
+          <ul style="margin-bottom:0;font-size:14px">
+            <li>Número sem fonte colada = ficção</li>
+            <li>Conta que vai a cliente = pedir código/planilha</li>
+            <li>Um deal, uma conversa</li>
+            <li>Anonimize antes de anexar</li>
+            <li>Quem assina o material é você</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="prompt rv">
+        <div class="prompt-head">
+          <span class="prompt-tag">Universal</span>
+          <span class="prompt-name">O rabo que vai em todo pedido analítico</span>
+          <button class="copy">Copiar</button>
+        </div>
+<pre>Ao final da resposta, liste em três blocos curtos:
+1) SUPOSIÇÕES — tudo que você assumiu e que não veio do material
+2) LACUNAS — o que falta para fechar esta análise com rigor
+3) PERGUNTAS — as 3 perguntas que eu deveria fazer ao cliente
+   antes da próxima reunião
+
+Se algum dado não estiver no material, escreva "não consta".
+Não estime.</pre>
+      </div>
+    </section>
+
+    <footer>
+      <div>Aula 1 · Fundação — curso <b>IB com IA</b> · preparado para Pedro Grzywacz e Guilherme Grzywacz</div>
+      <div><a href="aula-2-execucao.html">Aula 2 →</a></div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- progress bar ---------- */
+  var pbar=document.getElementById('pbar');
+  function prog(){
+    var h=document.documentElement;
+    var max=h.scrollHeight-h.clientHeight;
+    var p=max>0?(h.scrollTop||document.body.scrollTop)/max*100:0;
+    pbar.style.width=p.toFixed(2)+'%';
+  }
+  window.addEventListener('scroll',prog,{passive:true});
+  window.addEventListener('resize',prog);
+  prog();
+
+  /* ---------- rail active state ---------- */
+  var links=[].slice.call(document.querySelectorAll('.rail a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));}).filter(Boolean);
+  function railActive(){
+    var y=window.scrollY+140,best=0;
+    secs.forEach(function(s,i){ if(s && s.offsetTop<=y) best=i; });
+    links.forEach(function(a,i){ a.classList.toggle('on',i===best); });
+  }
+  window.addEventListener('scroll',railActive,{passive:true});
+  railActive();
+
+  /* ---------- reveal on scroll ---------- */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.05});
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el);});
+  } else {
+    [].forEach.call(document.querySelectorAll('.rv'),function(el){el.classList.add('in');});
+  }
+
+  /* ---------- copy buttons ---------- */
+  [].forEach.call(document.querySelectorAll('.copy'),function(btn){
+    btn.addEventListener('click',function(){
+      var pre=btn.closest('.prompt').querySelector('pre');
+      var txt=pre.innerText;
+      var done=function(){
+        var old=btn.textContent;
+        btn.textContent='Copiado ✓'; btn.classList.add('done');
+        setTimeout(function(){btn.textContent=old;btn.classList.remove('done');},1800);
+      };
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(txt).then(done,function(){fallback(txt,done);});
+      } else { fallback(txt,done); }
+    });
+  });
+  function fallback(txt,cb){
+    var ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{document.execCommand('copy');cb();}catch(e){}
+    document.body.removeChild(ta);
+  }
+
+  /* ---------- checklists (in-memory) ---------- */
+  [].forEach.call(document.querySelectorAll('.chk li'),function(li){
+    li.addEventListener('click',function(){ li.classList.toggle('on'); });
+  });
+
+  /* ---------- timers ---------- */
+  [].forEach.call(document.querySelectorAll('.timer'),function(t){
+    var total=(parseInt(t.getAttribute('data-min'),10)||5)*60;
+    var left=total, id=null, running=false;
+    var d=t.querySelector('.timer-d'), s=t.querySelector('.start'), r=t.querySelector('.rst');
+    function paint(){
+      var m=Math.floor(left/60), sec=left%60;
+      d.textContent=(m<10?'0':'')+m+':'+(sec<10?'0':'')+sec;
+    }
+    function tick(){
+      left--; if(left<=0){ left=0; paint(); stop(); t.classList.add('done'); s.textContent='Feito'; return; }
+      paint();
+    }
+    function stop(){ clearInterval(id); id=null; running=false; }
+    s.addEventListener('click',function(){
+      if(running){ stop(); s.textContent='Retomar'; }
+      else { if(left<=0) return; running=true; id=setInterval(tick,1000); s.textContent='Pausar'; t.classList.remove('done'); }
+    });
+    r.addEventListener('click',function(){ stop(); left=total; paint(); s.textContent='Iniciar'; t.classList.remove('done'); });
+    paint();
+  });
+
+  /* ---------- track filter ---------- */
+  [].forEach.call(document.querySelectorAll('.tbtn'),function(b){
+    b.addEventListener('click',function(){
+      [].forEach.call(document.querySelectorAll('.tbtn'),function(x){x.classList.remove('on');});
+      b.classList.add('on');
+      var t=b.getAttribute('data-track');
+      document.body.classList.remove('filter-analista','filter-socio');
+      if(t!=='todos') document.body.classList.add('filter-'+t);
+      railActive();
+    });
+  });
+})();
+</script>
+</body>
+</html>
